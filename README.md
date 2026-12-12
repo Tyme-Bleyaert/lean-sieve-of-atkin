@@ -24,7 +24,7 @@ The formalization proves all three quadratic-form parity theorems from Atkin and
 - `Primorial/Basic.lean` proves primorial wheel decomposition, affine collision criteria, and strand equidistribution from Dirichlet's theorem and the Prime Number Theorem.
 - `Primorial/WheelJump.lean` implements the constant-time Wheel-30 mask `wheel30Mask`, the survivor counter `phi30`, and the forward and backward strand hoppers `nextWheel30` and `prevWheel30`. It also proves Miller-Rabin strong-witness soundness, Proth's theorem, and Lucas primality.
 - `Primorial/MeisselShortcut.lean` formalizes Legendre and Meissel-Lehmer prime-counting identities and prime-jumping reductions.
-- `Primorial/ShortcutFrontier.lean` defines cost-bounded primality and counting interfaces and proves conditional complexity reductions.
+- `Primorial/ShortcutFrontier.lean` defines oracle-call cost interfaces and proves conditional reductions (note: abstract `cost` fields are oracle-call accounting metadata rather than a Turing-machine step semantics; concrete primality-test counts are tracked directly by `wheel30WalkNextPrimeWithTests`).
 - `Primorial/Barriers.lean` proves strand aperiodicity, a no-polynomial prime barrier, and wave-period asymptotics.
 - `Primorial/FactoringWaves.lean` equates hitting waves with `primeFactors` and formalizes square-congruence splitting and Shor-style period factoring.
 - `Primorial/NearestAndAtkin.lean` proves that the two-sided Wheel-30 hopper `nearestWheel30PrimeWithTests` returns a nearest prime for every `n : ℕ`, alongside Atkin Theorem 6.1.
@@ -41,6 +41,13 @@ In Lean's `#eval` bytecode interpreter, `sieveOfAtkin` matches trial division up
 lake exe cache get
 lake build Primorial
 ```
+
+## Benchmarks
+
+Executable benchmarks live in `bench/`:
+
+- `bench/bench_atkin.lean`: Lean `#eval` check against trial division up to 10,000 and timings up to 1,000,000 (`lake env lean bench/bench_atkin.lean`).
+- `bench/bench_atkin.py`: Pure-stdlib Python Wheel-60 Sieve of Atkin vs. Sieve of Eratosthenes up to 1,000,000 (`python bench/bench_atkin.py`).
 
 ## License
 

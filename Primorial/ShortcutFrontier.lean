@@ -40,13 +40,17 @@ namespace Primorial
 def IsPolyLogCost (cost : ℕ → ℕ) : Prop :=
   ∃ C k : ℕ, ∀ n : ℕ, 2 ≤ n → cost n ≤ C * (Nat.log 2 n + 1) ^ k
 
-/-- A deterministic, cost-tracked algorithm guaranteed to return the exact next prime `> n`. -/
+/-- A deterministic, cost-tracked algorithm guaranteed to return the exact next prime `> n`.
+Note: `cost` is an abstract oracle-call accounting field (not bound to a Turing-machine step
+semantics); concrete primality-test counts are tracked directly by
+`wheel30WalkNextPrimeWithTests`. -/
 structure DeterministicNextPrimeAlg where
   run : ℕ → ℕ
   cost : ℕ → ℕ
   spec : ∀ n : ℕ, 1 ≤ n → IsNextPrime n (run n)
 
-/-- A deterministic, cost-tracked algorithm guaranteed to return the exact previous prime `< n`. -/
+/-- A deterministic, cost-tracked algorithm guaranteed to return the exact previous prime `< n`.
+As above, `cost` is an abstract oracle-call accounting field rather than a machine-step bound. -/
 structure DeterministicPrevPrimeAlg where
   run : ℕ → ℕ
   cost : ℕ → ℕ
